@@ -31,14 +31,14 @@ button { font: inherit; cursor: pointer; border: 0; padding: 0; background: none
 .skip { position: absolute; inset: 8px auto auto 8px; transform: translateY(-150%); background: var(--paper); padding: 10px }
 .skip:focus { transform: none }
 header { border-bottom: 1px solid var(--line) }
-nav, nav a, .section-title, footer, figcaption, .staff ul, .eyebrow { display: flex; align-items: center }
+nav, nav a, .section-title, footer, figcaption, .eyebrow { display: flex; align-items: center }
 nav { min-height: 76px; gap: clamp(18px, 3vw, 42px); font-size: .99rem; font-weight: 560 }
 .home { font-size: 1.22rem; letter-spacing: -.025em; font-weight: 740; gap: 10px }
 .crumb { margin-right: auto; margin-left: clamp(-28px, -1.5vw, -8px); color: var(--muted) }
 .crumb::before { content: "/"; margin-right: 1rem; color: #8895ab }
 .external::after { content: "↗"; font-family: Arial, sans-serif; margin-left: .32em; font-size: .84em; color: var(--blue) }
 .intro { display: grid; grid-template-columns: 52fr 48fr; align-items: center; padding: clamp(52px,5.3vw,80px) 0 clamp(50px,4.6vw,68px) }
-.eyebrow, .staff h2, .headings, #details h3 {
+.eyebrow, .headings, #details h3 {
   font: 600 .76rem/1.45 var(--mono); text-transform: uppercase; letter-spacing: .085em;
 }
 .eyebrow { color: var(--ochre); gap: 1em }
@@ -62,16 +62,32 @@ figcaption { justify-content: center; gap: .8rem; font-size: .95rem; font-weight
 #time::-moz-range-thumb { background: var(--blue); border: 0 }
 #time::-moz-range-progress { background: var(--blue) }
 output { margin-left: .45em; font: .84rem/1.2 var(--mono); color: var(--muted); white-space: nowrap }
-.staff { --portrait: 64px; border-block: 1px solid var(--line); padding: 27px 0 30px; display: grid; grid-template-columns: auto auto auto; align-items: start; gap: 1.5rem; justify-content: space-between; font-size: 1.1rem; font-weight: 570; letter-spacing: -.01em }
-.staff h2, #details h3 { color: var(--muted); margin-bottom: 7px }
-.staff ul { gap: clamp(18px,2vw,32px); list-style: none; padding: 0 }
-.staff a { white-space: nowrap }
-.staff li a { display: flex; align-items: center; gap: .65rem }
-.staff img { height: var(--portrait); width: var(--portrait); border-radius: 50%; object-fit: cover; background: var(--line) }
-.staff h2 { margin-bottom: 12px }
-@media(min-width: 1101px) {
-  .staff div > a, .staff p { display: flex; align-items: center; min-height: var(--portrait) }
+.staff { border-block: 1px solid var(--line); padding: 36px 0 34px; text-align: center }
+.staff ul {
+  max-width: 1056px;
+  margin: auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 12px;
 }
+.staff a { display: flex; flex-direction: column; align-items: center; gap: 14px; width: fit-content; margin-inline: auto }
+.portrait {
+  width: clamp(88px, 9vw, 108px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--line);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--line);
+}
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover }
+.portrait.instructor img { transform: scale(1.2) }
+.staff a:hover .portrait, .staff a:focus-visible .portrait { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--blue) }
+.name { font-size: clamp(1.05rem, 1.55vw, 1.23rem); font-weight: 670; letter-spacing: -.02em; line-height: 1.25 }
+.role { display: block; margin-top: 3px; color: var(--muted); font-size: .95rem }
+.format { margin-top: 8px; color: var(--muted); font-size: 1rem; word-spacing: .11em }
+#details h3 { color: var(--muted); margin-bottom: 7px }
 section { scroll-margin-top: 28px }
 #schedule { margin: 56px 0 70px }
 .section-title, footer { justify-content: space-between }
@@ -101,16 +117,9 @@ strong { color: var(--ink); font-weight: 670 }
 #details p { color: var(--text); line-height: 1.58 }
 footer { border-top: 1px solid var(--line); padding: 25px 0 40px; font-size: .96rem; color: var(--muted) }
 footer a { color: var(--ink) }
-@media(max-width: 1250px) {
-  .staff ul { gap: 1rem }
-  .staff { --portrait: 54px; font-size: 1rem; gap: 18px }
-}
 @media(max-width: 1100px) {
   .lead { max-width: 96% }
-  .eyebrow, .staff h2, .headings, #details h3 { font-size: .72rem }
-  .staff { grid-template-columns: auto auto }
-  .staff div:nth-child(2) { grid-row: 2; grid-column: 1/-1 }
-  .staff ul { justify-content: space-between }
+  .eyebrow, .headings, #details h3 { font-size: .72rem }
 }
 @media(max-width: 940px) {
   .wrap { width: 91% }
@@ -126,6 +135,10 @@ footer a { color: var(--ink) }
   .home { margin-right: auto; font-size: 1.08rem; gap: .4em }
   .crumb, .headings { display: none }
   .intro { display: block; padding: 44px 0 33px }
+  .staff ul { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px }
+  .staff a { gap: 12px }
+  .section-title { align-items: flex-start }
+  #expand { padding-block: 4px }
   h1 { font-size: clamp(2.35rem, 9.58vw, 4rem); margin: 18px 0 }
   .lead { max-width: 100%; font-size: 1.06rem }
   #transport { width: min(100%,460px); margin: 1rem auto 0 }
@@ -140,17 +153,14 @@ footer a { color: var(--ink) }
   summary:after { grid-column: 3; grid-row: 1/3; width: 15px; height: 15px }
   .content { display: block; padding-left: 41px; font-size: 1rem }
   .content p + p { margin-top: 14px }
-  .staff ul { display: grid; grid-template-columns: repeat(3,1fr); align-items: start; gap: 8px }
-  .staff li a { flex-direction: column; text-align: center; white-space: normal; line-height: 1.25; gap: 8px }
-  .staff { --portrait: 64px }
 }
 @media(max-width: 590px) {
   .lab { display: none }
-  .staff { --portrait: 56px; grid-template-columns: 1fr; gap: 20px; padding: 24px 0 }
-  .staff div:nth-child(2) { grid-area: auto }
-  .staff ul { grid-template-columns: 1fr; gap: 12px }
-  .staff li a { flex-direction: row; text-align: left; gap: 14px; width: fit-content }
-  .staff h2 { margin-bottom: 3px }
+  .staff { padding-block: 28px 24px }
+  .portrait { width: clamp(76px, 22vw, 88px) }
+  .name { font-size: clamp(.9rem, 4.15vw, 1.05rem) }
+  .role { font-size: .855rem }
+  .format { font-size: .92rem; word-spacing: .06em }
   #details { grid-template-columns: 1fr; gap: 22px; padding-bottom: 36px }
   .eyebrow { gap: .7em; font-size: .68rem }
   .eyebrow::before { width: 19px }
@@ -177,8 +187,11 @@ footer a { color: var(--ink) }
   h1 { font-size: 25pt; margin: 0 0 8pt }
   h1 br { display: none }
   .lead, .staff, .content .tutorial { font-size: 10pt }
+  .staff { padding-block: 10pt; break-inside: avoid }
+  .staff ul { grid-template-columns: repeat(4, 1fr); max-width: none }
+  .portrait { width: 46pt }
+  .name, .role { font-size: 10pt }
   summary { font-size: 13pt; padding: 5pt 0 }
-  .staff { padding: 8pt 0 }
   #schedule { margin-block: 15pt }
   details, #details { break-inside: avoid }
 }
