@@ -2,23 +2,20 @@
   <h1 class="title"><span>{{site.projects_title}}</span></h1>
   <div class="projects-wrapper">
     {% for project in site.data.projects %}
-      <div class="project neumorphism-card" data-aos="zoom-in-down">
-        <div class="name-link-wrapper">
-          <h3>{{project.name}}</h3>
-          <h3><strong>{{project.conf}}</strong></h3>
-        </div>
-        <div class="name-link-wrapper">
-          <h3>{{project.authors}}</h3>
-        </div>
-    {% if project.image_link %}
-    <img src={{project.image_link}} alt="",
-     style="border-radius:0%;height: 50%;width: 90%;margin-left:
-     auto;margin-right: auto;position: relative;display: block;">
-    {% endif %}
-        <p class="project-desc">{{project.descr}}</p>
+      <div class="project publication neumorphism-card" id="{{ project.name | slugify }}" data-aos="zoom-in-down">
+        <h3>
+          {% if project.arxiv %}
+            <a href="{{ project.arxiv }}" target="_blank" rel="noreferrer">{{ project.name }}</a>
+          {% else %}
+            {{ project.name }}
+          {% endif %}
+        </h3>
+        <p><strong>{{ project.conf }}</strong></p>
+        <p>{{ project.authors }}</p>
+        {% if project.descr %}<p>{{ project.descr }}</p>{% endif %}
         {% if project.arxiv %}
-          <a class="highlight-link" href="{{project.arxiv}}" target="_blank" rel="noreferrer">
-            arxiv
+          <a class="highlight-link" href="{{ project.arxiv }}" target="_blank" rel="noreferrer">
+            {% if project.arxiv contains 'arxiv.org/' %}arXiv{% elsif project.arxiv contains 'openreview.net/' %}OpenReview{% else %}Paper{% endif %}
           </a>
         {% endif %}
         {% if project.git %}
@@ -30,6 +27,9 @@
         <a class="highlight-link" href="{{project.blog | prepend: site.baseurl}}"  target="_blank" rel="noreferrer">
             blog
           </a>
+        {% endif %}
+        {% if project.image_link %}
+          <img src="{{ project.image_link }}" alt="">
         {% endif %}
         {% if project.tags %}
           <div class="tag-wrapper">

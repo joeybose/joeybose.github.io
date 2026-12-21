@@ -583,6 +583,36 @@ a {
   padding: 0.5rem 1rem;
 }
 
+.publication {
+  padding: 1rem;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  scroll-margin-top: 1rem;
+
+  h3 {
+    margin: 0;
+    line-height: 1.25;
+
+    a {
+      color: inherit;
+      &:hover, &:focus-visible { text-decoration: underline; }
+    }
+  }
+
+  p { margin: 0.6rem 0; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 15rem;
+    object-fit: contain;
+    margin: 1rem auto 0;
+    border-radius: 0;
+    padding: 0;
+  }
+}
+
 .project .name-link-wrapper {
   display: flex;
   justify-content: space-between;
