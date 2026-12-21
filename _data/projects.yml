@@ -14,22 +14,34 @@
 #     - tag: Node
 #
 - name: Normalizing Flow Maps
-  conf: NeurIPS 2026 STODY Workshop (Oral)
-  authors: F. M. Ruscio, T. J. Hitge, Z. Peng, D. Rehman, Z. W. Blasingame, M. M. Bronstein, N. M. Boffi, A. Tong, A. J. Bose
+  conf: ICLR 2027 + NeurIPS 2026 STODY Workshop (Oral, Best Paper Runner-Up)
+  authors: F. M. Ruscio*, T. J. Hitge*, F. Z. Peng, D. Rehman, Z. W. Blasingame, N. M. Boffi, M. M. Bronstein, A. Tong, A. J. Bose
   image_link: "./assets/my_assets/normalizing-flow-maps.jpg"
-  arxiv: https://openreview.net/forum?id=guBm2gNlxU
+  arxiv: https://arxiv.org/abs/2610.22711
+
+- name: Learned Relay Representations for Forward-Thinking Discrete Diffusion Models
+  conf: ICLR 2027
+  authors: B. Rozonoyer*, J. Minniti*, D. Patel*, N. Band, A. J. Bose, T. G. J. Rudner, A. McCallum
+  image_link: "./assets/my_assets/relay.jpg"
+  arxiv: https://arxiv.org/abs/2605.22967
+
+- name: On the Stability and Convergence of Flow Map Training
+  conf: ICLR 2027
+  authors: I. Nath, T. Stanic, A. J. Bose, G. Gidel, Q. Bertrand
+  image_link: "./assets/my_assets/stability-convergence-flow-maps.jpg"
+  arxiv: https://arxiv.org/abs/2610.20674
+
+- name: Simple Endpoint Reward Finetuning
+  conf: ICLR 2027
+  authors: R. Passaro*, F. M. Ruscio*, I. Nath*, J. Lee, M. M. Bronstein, A. J. Bose, A. Tong
+  image_link: "./assets/my_assets/serf.jpg"
+  arxiv: https://arxiv.org/abs/2611.36026
 
 - name: Fixed-Point Rates for Self-Distillation of Flow Maps
   conf: NeurIPS 2026 STODY Workshop
   authors: T. Stanic, Q. Bertrand, A. J. Bose, G. Gidel
   image_link: "./assets/my_assets/fixed-point-rates.jpg"
   arxiv: https://openreview.net/forum?id=sWVDqeX4ux
-
-- name: On the Stability and Convergence of Flow Map Training
-  conf: NeurIPS 2026 STODY Workshop
-  authors: I. Nath, M. Massias, A. J. Bose, G. Gidel, Q. Bertrand
-  image_link: "./assets/my_assets/stability-convergence-flow-maps.jpg"
-  arxiv: https://openreview.net/forum?id=gRvMLsNENT
 
 - name: Steered Not Stirred, Effective Tilting in Generative Models using Surrogate Reward Mixing
   conf: NeurIPS 2026 STODY Workshop
