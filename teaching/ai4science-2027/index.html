@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced Generative Models for AI4Science · Joey Bose · Imperial College London</title>
+  <meta name="description" content="A seven-week graduate course at Imperial College London on generative modelling, sampling and transport, with applications to molecules, proteins and crystals. Course overview and weekly schedule for 2027.">
+  <meta name="theme-color" content="#fcfcf4">
+  <link rel="icon" href="../../assets/favicon/favicon-32x32.png">
+  <link rel="preload" as="font" href="hanken.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="course.css">
+  <script defer src="course.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#schedule">Skip to the weekly schedule</a>
+  <header>
+    <nav class="wrap" aria-label="Course navigation">
+      <a class="home" href="../../">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        Joey Bose
+      </a>
+      <span class="crumb">Teaching</span>
+      <a href="#schedule">Schedule</a>
+      <a href="#details">Course details</a>
+      <a class="external lab" href="https://the-bose-lab.github.io/">Bose Lab</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span>Imperial College London</span> <span>2027</span></p>
+        <h1 id="title">Advanced <br>Generative Models <br>for <em>AI4Science</em></h1>
+        <p class="lead">Given a protein sequence, we can predict a structure, estimate the time spent in each conformation or study the paths between them. Each problem calls for a different probability law. We develop these ideas through applications to molecules, proteins and crystals.</p>
+      </div>
+      <figure id="transport" hidden>
+        <canvas width="620" height="396" role="img" aria-label="Particle paths from a Gaussian cloud on the left to two crescents on the right. Use the slider to follow the particles in generation time."></canvas>
+        <figcaption>
+          <button id="play" type="button" aria-label="Play transport animation">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="start" d="M4 2 14 8 4 14Z"/><path class="stop" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+            </svg>
+          </button>
+          <label for="time">Noise</label>
+          <input type="range" id="time" min="0" max="100" value="43" aria-label="Generation time from noise to data">
+          <span>Data</span>
+          <output for="time" aria-live="off">τ = 0.43</output>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="staff" aria-label="Teaching team and format">
+      <div><h2>Instructor</h2>
+        <a class="external" href="../../">Joey Bose</a>
+      </div>
+      <div><h2>Teaching assistants</h2>
+        <ul>
+          <li><a class="external" href="https://rpoletukhin.github.io/">Roman Poletukhin</a></li>
+          <li><a class="external" href="https://timhitge.com/">Tim Hitge</a></li>
+          <li><a class="external" href="https://joshuarooijakkers.github.io/">Joshua Rooijakkers</a></li>
+        </ul>
+      </div>
+      <div><h2>Graduate course</h2><p>7 weeks · 14 lectures · 7 tutorials</p></div>
+    </section>
+
+    <section id="schedule" aria-labelledby="schedule-title">
+      <div class="section-title">
+        <h2 id="schedule-title">Weekly schedule</h2>
+        <button id="expand" type="button" hidden>Expand all</button>
+      </div>
+      <div class="columns headings" aria-hidden="true">
+        <span>Week</span><span>Mathematical foundations</span><span>Scientific application</span>
+      </div>
+      <details id="week-1" open>
+        <summary class="columns">
+          <span class="week">01</span>
+          <span class="topic">Generative models and normalizing flows</span>
+          <span class="application">Boltzmann generators</span>
+        </summary>
+        <div class="content">
+          <p><strong>Lecture 1.</strong> Derive the evidence lower bound for a variational autoencoder and the change of variables formula for a normalizing flow. Compute the Jacobian determinant of an affine coupling layer.</p>
+          <p><strong>Lecture 2.</strong> Locate two conformations of alanine dipeptide on a Ramachandran plot. Estimate the equilibrium population of each basin by reweighting samples from a flow.</p>
+          <p class="tutorial"><strong>Tutorial.</strong> Compare the probability mass assigned to each well before and after importance weighting.</p>
+        </div>
+      </details>
+      <details id="week-2">
+        <summary class="columns">
+          <span class="week">02</span>
+          <span class="topic">Flow matching, diffusion and flow maps</span>
+          <span class="application">AlphaFold 3</span>
+        </summary>
+        <div class="content">
+          <p><strong>Lecture 3.</strong> Derive the continuity and Fokker–Planck equations. Relate the score of a noisy distribution to its denoiser, then compare an instantaneous velocity with a finite-time flow map.</p>
+          <p><strong>Lecture 4.</strong> Follow a molecular complex through the multiple sequence alignment module, Pairformer and atom-level diffusion head. Examine the open and closed forms of cereblon in the AlphaFold 3 paper.</p>
+          <p class="tutorial"><strong>Tutorial.</strong> Recover the velocity and score from a denoiser under Gaussian corruption.</p>
+        </div>
+      </details>
+      <details id="week-3">
+        <summary class="columns">
+          <span class="week">03</span>
+          <span class="topic">Guidance, steering and post-training</span>
+          <span class="application">MatterGen and RFD4–Proteina</span>
+        </summary>
+        <div class="content">
+          <p><strong>Lecture 5.</strong> Derive classifier and classifier-free guidance. Solve the KL-regularized reward maximisation problem and use the soft value function to introduce Feynman–Kac steering.</p>
+          <p><strong>Lecture 6.</strong> Relate stochastic optimal control to Adjoint Matching. Compare property conditioning in MatterGen with reward-guided search in RFD4–Proteina.</p>
+          <p class="tutorial"><strong>Tutorial.</strong> Compare a guided sampler and a weighted particle system against a distribution whose reward tilt is known exactly.</p>
+        </div>
+      </details>
+      <details id="week-4">
+        <summary class="columns">
+          <span class="week">04</span>
+          <span class="topic">Schrödinger bridges and multi-marginal transport</span>
+          <span class="application">Transition paths and BioEmu2</span>
+        </summary>
+        <div class="content">
+          <p><strong>Lecture 7.</strong> Reconstruct dynamics from snapshots of a population. Study the role of the reference process in the Schrödinger bridge problem and of velocity observations in Curly Flow Matching.</p>
+          <p><strong>Lecture 8.</strong> Follow the two domains of adenylate kinase as they close. Compare predicting a future structure at a given time lag with sampling a path conditioned on its endpoints.</p>
+          <p class="tutorial"><strong>Tutorial.</strong> Construct processes with identical one-time distributions and opposite directions of circulation.</p>
+        </div>
+      </details>
+      <details id="week-5">
+        <summary class="columns">
+          <span class="week">05</span>
+          <span class="topic">Monte Carlo methods and statistical mechanics</span>
+          <span class="application">Protein ensembles with BioEmu and NFM</span>
+        </summary>
+        <div class="content">
+          <p><strong>Lecture 9.</strong> Study detailed balance and ergodicity, Langevin and Hamiltonian Monte Carlo, and molecular dynamics. Derive Jarzynski’s equality and connect thermodynamic work to annealed importance sampling.</p>
+          <p><strong>Lecture 10.</strong> Return to adenylate kinase to study equilibrium populations. Compare how stochastic normalizing flows, NETS and Normalizing Flow Maps assign statistical weights to molecular samples.</p>
+          <p class="tutorial"><strong>Tutorial.</strong> Estimate a free energy difference and study how fluctuations in work affect the estimate.</p>
+        </div>
+      </details>
+      <details id="week-6">
+        <summary class="columns">
+          <span class="week">06</span>
+          <span class="topic">Symmetry and geometric generative models</span>
+          <span class="application">Molecular crystal structure prediction</span>
+        </summary>
+        <div class="content">
+          <p><strong>Lecture 11.</strong> Develop the geometry of rotations, rigid motions and periodic coordinates. Use Lie groups and Riemannian flow matching to describe protein backbones and crystals.</p>
+          <p><strong>Lecture 12.</strong> Compare how OXtal, Clari and Packora represent a molecular crystal. Examine how a finite neighbourhood and a unit cell each encode periodic packing.</p>
+          <p class="tutorial"><strong>Tutorial.</strong> Identify equivalent unit cells and measure how often a correct packing survives energy ranking.</p>
+        </div>
+      </details>
+      <details id="week-7">
+        <summary class="columns">
+          <span class="week">07</span>
+          <span class="topic">Discrete diffusion and language models</span>
+          <span class="application">Sequence–structure co-design with DISCO</span>
+        </summary>
+        <div class="content">
+          <p><strong>Lecture 13.</strong> Derive the reverse rates of a continuous-time Markov chain. Train a masked diffusion model and compare jumps between discrete tokens with diffusion over continuous embeddings.</p>
+          <p><strong>Lecture 14.</strong> Revisit the inputs and outputs of AlphaFold 3. In DISCO the sequence and the structure are both random variables. Study how a joint model represents their dependence.</p>
+          <p class="tutorial"><strong>Tutorial.</strong> Shuffle paired observations. Identify which statistics detect the change when both marginal distributions remain fixed.</p>
+        </div>
+      </details>
+    </section>
+    <section id="details" aria-labelledby="details-title">
+      <h2 id="details-title">Course details</h2>
+      <div>
+        <h3>Weekly format</h3>
+        <p>We meet twice a week for two hours. The first meeting develops the mathematics, with a ten-minute break. The second opens with a 50-minute application lecture and ten minutes of discussion. The final hour is a tutorial led by the teaching assistants.</p>
+      </div>
+      <div>
+        <h3>Preparation</h3>
+        <p>The course is designed for graduate students in machine learning and the sciences. We assume familiarity with linear algebra, multivariable calculus, probability and Python. We review the change of variables formula and conditional expectations in class.</p>
+      </div>
+    </section>
+    <footer>
+      <span>Imperial College London · 2027</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+</body>
+</html>
