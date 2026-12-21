@@ -111,7 +111,6 @@ summary:hover .topic, details[open] .topic { color: var(--blue) }
 .content { row-gap: 18px; padding: 0 0 26px; color: var(--text); line-height: 1.58 }
 .content p:first-child { grid-column: 2 }
 .content p:nth-child(2) { grid-column: 3 }
-.content .tutorial { grid-column: 2/4; font-size: 1rem }
 strong { color: var(--ink); font-weight: 670 }
 #details { display: grid; grid-template-columns: 1fr 1.3fr 1.2fr; gap: 5%; padding-bottom: 68px }
 #details p { color: var(--text); line-height: 1.58 }
@@ -186,7 +185,7 @@ footer a { color: var(--ink) }
   .intro, .content, #details { display: block; padding: 10pt 0 }
   h1 { font-size: 25pt; margin: 0 0 8pt }
   h1 br { display: none }
-  .lead, .staff, .content .tutorial { font-size: 10pt }
+  .lead, .staff { font-size: 10pt }
   .staff { padding-block: 10pt; break-inside: avoid }
   .staff ul { grid-template-columns: repeat(4, 1fr); max-width: none }
   .portrait { width: 46pt }
