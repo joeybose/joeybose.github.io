@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#fcfcf4">
   <link rel="icon" href="../../assets/favicon/favicon-32x32.png">
   <link rel="preload" as="font" href="hanken.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="course.css?v=weekly-ta">
   <script defer src="course.js"></script>
 </head>
 <body id="top">
@@ -90,13 +90,14 @@
         <button id="expand" type="button" hidden>Expand all</button>
       </div>
       <div class="columns headings" aria-hidden="true">
-        <span>Week</span><span>Mathematical foundations</span><span>Scientific application</span>
+        <span>Week</span><span>Mathematical foundations</span><span>Scientific application</span><span>Teaching assistant</span>
       </div>
       <details id="week-1" open>
         <summary class="columns">
           <span class="week">01</span>
           <span class="topic">Generative models and normalizing flows</span>
           <span class="application">Boltzmann generators</span>
+          <span class="ta"><span class="ta-label">TA </span>Tim Hitge</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 1.</strong> Derive the evidence lower bound for a variational autoencoder and the change of variables formula for a normalizing flow. Compute the Jacobian determinant of an affine coupling layer.</p>
@@ -108,6 +109,7 @@
           <span class="week">02</span>
           <span class="topic">Flow matching, diffusion and flow maps</span>
           <span class="application">AlphaFold 3</span>
+          <span class="ta"><span class="ta-label">TA </span>Tim Hitge</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 3.</strong> Derive the continuity and Fokker–Planck equations. Relate the score of a noisy distribution to its denoiser, then compare an instantaneous velocity with a finite-time flow map.</p>
@@ -119,6 +121,7 @@
           <span class="week">03</span>
           <span class="topic">Guidance, steering and post-training</span>
           <span class="application">MatterGen and RFD4–Proteina</span>
+          <span class="ta"><span class="ta-label">TA </span>Joshua Rooijakkers</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 5.</strong> Derive classifier and classifier-free guidance. Solve the KL-regularized reward maximisation problem and use the soft value function to introduce Feynman–Kac steering.</p>
@@ -130,6 +133,7 @@
           <span class="week">04</span>
           <span class="topic">Schrödinger bridges and multi-marginal transport</span>
           <span class="application">Transition paths and BioEmu2</span>
+          <span class="ta"><span class="ta-label">TA </span>Joshua Rooijakkers</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 7.</strong> Reconstruct dynamics from snapshots of a population. Study the role of the reference process in the Schrödinger bridge problem and of velocity observations in Curly Flow Matching.</p>
@@ -152,6 +156,7 @@
           <span class="week">06</span>
           <span class="topic">Symmetry and geometric generative models</span>
           <span class="application">Molecular crystal structure prediction</span>
+          <span class="ta"><span class="ta-label">TA </span>Roman Poletukhin</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 11.</strong> Develop the geometry of rotations, rigid motions and periodic coordinates. Use Lie groups and Riemannian flow matching to describe protein backbones and crystals.</p>
@@ -163,6 +168,7 @@
           <span class="week">07</span>
           <span class="topic">Discrete diffusion and language models</span>
           <span class="application">Sequence–structure co-design with DISCO</span>
+          <span class="ta"><span class="ta-label">TA </span>Roman Poletukhin</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 13.</strong> Derive the reverse rates of a continuous-time Markov chain. Train a masked diffusion model and compare jumps between discrete tokens with diffusion over continuous embeddings.</p>
