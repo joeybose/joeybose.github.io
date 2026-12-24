@@ -45,7 +45,7 @@ nav { min-height: 76px; gap: clamp(18px, 3vw, 42px); font-size: .99rem; font-wei
 .eyebrow::before { content: ""; width: 28px; height: 2px; background: #b78939 }
 .eyebrow span + span { display: inline-flex; align-items: center; gap: 1em }
 .eyebrow span + span::before { content: ""; background: currentColor; width: 4px; height: 4px; border-radius: 50% }
-h1 { font-size: clamp(3rem, 5.28vw, 4.42rem); font-weight: 710; letter-spacing: -.057em; line-height: 1.02; margin: 24px 0 }
+h1 { font-size: clamp(2.8rem, 5.28vw, 4.42rem); font-weight: 710; letter-spacing: -.057em; line-height: 1.02; margin: 24px 0 }
 h1 em { color: var(--blue); font-style: normal }
 .lead { max-width: 48ch; font-size: clamp(1.08rem,1.44vw,1.22rem); line-height: 1.52; text-wrap: pretty; color: var(--text) }
 .quiz { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1.25rem }
