@@ -107,13 +107,20 @@
       <details id="week-1" open>
         <summary class="columns">
           <span class="week">01</span>
-          <span class="topic">Generative models and normalizing flows</span>
+          <span class="topic">Generative models and normalizing flows <span class="tag">Self-study: Unbiased log-determinants</span></span>
           <span class="application">Boltzmann generators</span>
           <span class="ta"><span class="ta-label">TA </span>Tim Hitge</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 1.</strong> Derive the evidence lower bound for a variational autoencoder and the change of variables formula for a normalizing flow. Compute the Jacobian determinant of an affine coupling layer.</p>
           <p><strong>Lecture 2.</strong> Locate two conformations of alanine dipeptide on a Ramachandran plot. Estimate the equilibrium population of each basin by reweighting samples from a flow.</p>
+          <div class="readings self-study">
+            <h3>Self-study topic</h3>
+            <ul>
+              <li><a href="https://arxiv.org/abs/1906.02735">Residual Flows for Invertible Generative Modeling</a> <span>Chen et al., NeurIPS 2019. Read §3.1</span></li>
+            </ul>
+            <p><strong>Unbiased log-determinants.</strong> The Week 1 lectures leave out this topic for you to learn on your own. The log-determinant of a residual flow is an infinite series, and cutting it short introduces bias. The paper shows how to estimate it without bias from a random number of terms.</p>
+          </div>
           <div class="readings core">
             <h3>Core readings</h3>
             <ul>
@@ -146,7 +153,7 @@
             <ul>
               <li><a href="https://arxiv.org/abs/2610.22711">Normalizing Flow Maps</a> <span>Ruscio et al., 2026. Read §§2–3</span></li>
             </ul>
-            <p>The Week 2 lectures leave out this topic for you to learn on your own. It combines the normalizing flows of Week 1 with the flow maps of Week 2 to generate samples in a few steps and still compute exact likelihoods.</p>
+            <p><strong>Normalizing Flow Maps.</strong> The Week 2 lectures leave out this topic for you to learn on your own. It combines the normalizing flows of Week 1 with the flow maps of Week 2 to generate samples in a few steps and still compute exact likelihoods.</p>
           </div>
           <div class="readings core">
             <h3>Core readings</h3>
@@ -247,7 +254,7 @@
       </div>
       <div class="organization">
         <h3>Self-study</h3>
-        <p>Each week from 1 to 7, we leave one advanced topic out of that week’s lectures for you to learn on your own. Read the paper and work through it with an LLM, then check what the LLM tells you against the paper. We will mark each topic in the weekly schedule. <strong>The topic for Week 2 is <a href="#week-2">Normalizing Flow Maps</a>.</strong></p>
+        <p>Each week from 1 to 7, we leave one advanced topic out of that week’s lectures for you to learn on your own. Read the paper and work through it with an LLM, then check what the LLM tells you against the paper. We will mark each topic in the weekly schedule.</p>
       </div>
       <div class="evaluation">
         <h3>Evaluation</h3>
