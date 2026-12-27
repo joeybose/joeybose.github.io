@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#fcfcf4">
   <link rel="icon" href="../../assets/favicon/favicon-32x32.png">
   <link rel="preload" as="font" href="hanken.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="course.css?v=ready">
+  <link rel="stylesheet" href="course.css?v=selfstudy">
   <script defer src="course.js"></script>
 </head>
 <body id="top">
@@ -134,13 +134,20 @@
       <details id="week-2">
         <summary class="columns">
           <span class="week">02</span>
-          <span class="topic">Flow matching, diffusion and flow maps</span>
+          <span class="topic">Flow matching, diffusion and flow maps <span class="tag">Self-study: Normalizing Flow Maps</span></span>
           <span class="application">AlphaFold 3</span>
           <span class="ta"><span class="ta-label">TA </span>Tim Hitge</span>
         </summary>
         <div class="content">
           <p><strong>Lecture 3.</strong> Derive the continuity and Fokker–Planck equations. Relate the score of a noisy distribution to its denoiser, then compare an instantaneous velocity with a finite-time flow map.</p>
           <p><strong>Lecture 4.</strong> Follow a molecular complex through the multiple sequence alignment module, Pairformer and atom-level diffusion head. Examine the open and closed forms of cereblon in the AlphaFold 3 paper.</p>
+          <div class="readings self-study">
+            <h3>Self-study topic</h3>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2610.22711">Normalizing Flow Maps</a> <span>Ruscio et al., 2026. Read §§2–3</span></li>
+            </ul>
+            <p>The Week 2 lectures leave out this topic for you to learn on your own. It combines the normalizing flows of Week 1 with the flow maps of Week 2 to generate samples in a few steps and still compute exact likelihoods.</p>
+          </div>
           <div class="readings core">
             <h3>Core readings</h3>
             <ul>
@@ -153,7 +160,6 @@
           <div class="readings advanced">
             <h3>Advanced readings</h3>
             <ul>
-              <li><a href="https://arxiv.org/abs/2610.22711">Normalizing Flow Maps</a> <span>Ruscio et al., 2026</span></li>
               <li><a href="https://arxiv.org/abs/2608.01692">Beckmann Transport Models: From Autonomous Flows to One-Step Maps</a> <span>Lee et al., NeurIPS 2026</span></li>
             </ul>
           </div>
@@ -239,10 +245,14 @@
         <h3>Preparation</h3>
         <p>The course is designed for graduate students in machine learning and the sciences. We assume familiarity with linear algebra, multivariable calculus, probability and Python. We review the change of variables formula and conditional expectations in class.</p>
       </div>
+      <div class="organization">
+        <h3>Self-study</h3>
+        <p>Each week from 1 to 7, we leave one advanced topic out of that week’s lectures for you to learn on your own. Read the paper and work through it with an LLM, then check what the LLM tells you against the paper. We will mark each topic in the weekly schedule. <strong>The topic for Week 2 is <a href="#week-2">Normalizing Flow Maps</a>.</strong></p>
+      </div>
       <div class="evaluation">
         <h3>Evaluation</h3>
         <p>Your mark comes from four assignments and a final exam. <strong>The assignments target advanced topics and are intentionally open-ended.</strong> They go beyond what we cover in the lectures and have no single correct answer. Part of the work is choosing your own approach and justifying it. The fourth and final assignment is your Week 8 presentation on a frontier research paper.</p>
-        <p>Each week from 1 to 7, we leave one advanced topic out of the lectures for you to learn on your own. <strong>These self-study topics come up only in the assignments. They will not be in the final exam.</strong></p>
+        <p><strong>The self-study topics come up only in the assignments. They will not be in the final exam.</strong></p>
       </div>
       <table class="marks" aria-label="How the course mark is made up">
         <thead>
